@@ -1,5 +1,4 @@
-__pycache__/
-*.py[cod]
-.venv/
-.env
+node_modules/
+coverage/
+*.log
 .DS_Store
