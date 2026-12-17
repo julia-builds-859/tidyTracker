@@ -14,7 +14,7 @@ function tidyTasks(tasks) {
     }
 
     const title = task.trim().replace(/\s+/g, ' ');
-    const key = title.toLowerCase();
+    const key = title.toLowerCase().normalize('NFC');
     if (!title || seen.has(key)) continue;
 
     seen.add(key);

@@ -21,4 +21,26 @@ assert.throws(() => tidyTasks(null), TypeError);
 assert.throws(() => tidyTasks('task'), TypeError);
 assert.throws(() => tidyTasks(['task', 42]), TypeError);
 
+// Compare canonical Unicode spellings without rewriting the first title.
+const unicodeInput = Object.freeze([
+  '  Cafe\u0301 notes ',
+  'CAF\u00c9 notes',
+  'Cafe notes',
+  'Review changes'
+]);
+assert.deepEqual(tidyTasks(unicodeInput), [
+  'Cafe\u0301 notes',
+  'Cafe notes',
+  'Review changes'
+]);
+assert.deepEqual(unicodeInput, [
+  '  Cafe\u0301 notes ',
+  'CAF\u00c9 notes',
+  'Cafe notes',
+  'Review changes'
+]);
+assert.deepEqual(tidyTasks(['Caf\u00e9 notes', 'CAFE\u0301 notes']), [
+  'Caf\u00e9 notes'
+]);
+
 console.log('All tests passed.');

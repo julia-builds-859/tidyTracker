@@ -6,6 +6,7 @@ I keep tidy Tracker short and plain so it stays useful. Nothing fancy in tidy Tr
 
 - Small CommonJS utility for cleaning task names. No dependencies.
 - Trims and collapses whitespace, drops blank names, and removes case-insensitive duplicates.
+- Treats canonically equivalent Unicode spellings as duplicates (for example, composed and decomposed accents).
 - Keeps the first spelling and original order. Leaves the input untouched.
 - Requires Node.js 18 or newer.
 
